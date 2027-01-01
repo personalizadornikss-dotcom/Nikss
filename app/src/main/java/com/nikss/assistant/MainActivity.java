@@ -32,7 +32,7 @@ public class MainActivity extends Activity {
         layout.setBackgroundColor(Color.rgb(10, 15, 28));
 
         TextView heading = new TextView(this);
-        heading.setText("N I K S S");
+        heading.setText("K H U S H I");
         heading.setTextSize(34);
         heading.setTextColor(Color.CYAN);
         heading.setGravity(Gravity.CENTER);
@@ -43,7 +43,7 @@ public class MainActivity extends Activity {
         subtitle.setGravity(Gravity.CENTER);
 
         answer = new TextView(this);
-        answer.setText("Namaste! Main NIKSS hoon.");
+        answer.setText("Namaste! Main KHUSHI hoon. Bataiye, kya madad karun?");
         answer.setTextColor(Color.WHITE);
         answer.setTextSize(18);
         answer.setPadding(10, 40, 10, 40);
@@ -54,7 +54,7 @@ public class MainActivity extends Activity {
         input.setHintTextColor(Color.GRAY);
 
         Button ask = new Button(this);
-        ask.setText("ASK NIKSS");
+        ask.setText("ASK KHUSHI");
 
         Button voice = new Button(this);
         voice.setText("🎙 SPEAK");
@@ -70,8 +70,9 @@ public class MainActivity extends Activity {
 
         tts = new TextToSpeech(this, status -> {
             if (status == TextToSpeech.SUCCESS) {
-                tts.setLanguage(new Locale("hi", "IN"));
-                tts.setSpeechRate(0.9f);
+                int result = tts.setLanguage(new Locale("hi", "IN"));
+                tts.setSpeechRate(0.88f);
+                tts.setPitch(1.15f);
             }
         });
 
@@ -102,6 +103,7 @@ public class MainActivity extends Activity {
             @Override public void onBufferReceived(byte[] buffer) {}
             @Override public void onEndOfSpeech() {}
             @Override public void onEvent(int eventType, Bundle params) {}
+            @Override public void onPartialResults(Bundle partialResults) {}
 
             @Override
             public void onError(int error) {
@@ -120,9 +122,6 @@ public class MainActivity extends Activity {
                     reply(matches.get(0));
                 }
             }
-
-            @Override
-            public void onPartialResults(Bundle partialResults) {}
         });
 
         Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
@@ -135,14 +134,13 @@ public class MainActivity extends Activity {
 
     private void reply(String question) {
         String response;
-
-        String q = question.toLowerCase();
+        String q = question.toLowerCase(Locale.ROOT);
 
         if (q.contains("namaste") || q.contains("hello") ||
                 q.contains("hi")) {
-            response = "Namaste! Main NIKSS hoon. Bataiye kya madad karun?";
+            response = "Namaste! Main KHUSHI hoon. Bataiye, kya madad karun?";
         } else if (q.contains("naam")) {
-            response = "Mera naam NIKSS hai.";
+            response = "Mera naam KHUSHI hai.";
         } else if (q.contains("time") || q.contains("samay")) {
             response = "Aapke phone ka samay dekh sakte hain.";
         } else {
@@ -153,7 +151,7 @@ public class MainActivity extends Activity {
         answer.setText(response);
 
         if (tts != null) {
-            tts.speak(response, TextToSpeech.QUEUE_FLUSH, null, "NIKSS");
+            tts.speak(response, TextToSpeech.QUEUE_FLUSH, null, "KHUSHI");
         }
     }
 
